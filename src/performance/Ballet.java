@@ -1,7 +1,10 @@
-import java.util.ArrayList;
+package performance;
+
+import people.Person;
+import people.Director;
 
 public class Ballet extends MusicalShow {
-    private Person choreographer;
+    protected Person choreographer;
 
     public Ballet(String title, int duration, Director director,
                   Person musicAuthor, String librettoText, Person choreographer) {

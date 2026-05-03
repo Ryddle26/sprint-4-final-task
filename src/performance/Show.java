@@ -1,11 +1,16 @@
-import javax.rmi.ssl.SslRMIClientSocketFactory;
+package performance;
+
+import people.Actor;
+import people.Director;
+
+
 import java.util.ArrayList;
 import java.util.Objects;
 
 public class Show {
-    private String title;
-    private int duration;
-    private Director director;
+    protected String title;
+    protected int duration;
+    protected Director director;
     public ArrayList<Actor> listOfActors = new ArrayList<>();
 
     public Show(String title, int duration, Director director) {
@@ -47,14 +52,19 @@ public class Show {
     public void addNewActor(Actor actor) {
         if (!listOfActors.contains(actor)) {
             listOfActors.add(actor);
+        } else {
+            System.out.println("Попытались добавить " + actor + " в постановку " + this.title +
+                    ", но данный актер уже есть в списках.");
         }
     }
 
-    public void changeActors(Actor actorToAdd, String surnameToRemove) {
+    public void changeActors(Actor actorToAdd, String surnameToRemove, String nameToRemove) {
         boolean actorFound = false;
         if(!listOfActors.isEmpty()) {
             for (int i = 0; i < listOfActors.size(); i++) {
-                if (listOfActors.get(i).getSurname().equals(surnameToRemove)) {
+                Actor currentActor = listOfActors.get(i);
+                if (currentActor.getSurname().equals(surnameToRemove) &&
+                        currentActor.getName().equals(nameToRemove)) {
                     listOfActors.remove(i);
                     listOfActors.add(actorToAdd);
                     actorFound = true;
